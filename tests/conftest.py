@@ -20,6 +20,7 @@ def git_ceiling(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
 SHIPPED_PACKAGES = (
     "habit-hooks",
     "habit-hooks-generic",
+    "habit-hooks-go",
     "habit-hooks-java",
     "habit-hooks-php",
     "habit-hooks-python",
