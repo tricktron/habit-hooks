@@ -53,7 +53,7 @@ A `[sensors.<name>]` block overrides a sensor the plugin defines.
 
 - **`disabled`**: drop the sensor entirely.
 - **`files`**: narrow the run's scope for this sensor alone (list form — no brace expansion). Narrows, never widens — a sensor never sees a file the run was not measuring.
-- **`args`**: replace the sensor's default CLI args wholesale. Only a sensor whose `command` spells `${args}` accepts them (`line-count`, `eslint`, `knip`, `pmd`); `args` on any other sensor stops the run (exit 2). `args = []` clears a default.
+- **`args`**: replace the sensor's default CLI args wholesale. Only a sensor whose `command` spells `${args}` accepts them (`line-count`, `eslint`, `knip`, `pmd`, `golangci-lint`); `args` on any other sensor stops the run (exit 2). `args = []` clears a default.
 
 ```toml
 # Turn off a sensor the plugin ships.

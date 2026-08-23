@@ -103,6 +103,19 @@ def test_a_root_config_file_names_its_language_despite_dependency_files(
     assert used_languages(tmp_path, ["node_modules/pkg/index.php"]) == ["php"]
 
 
+def test_a_go_project_is_recommended_go(tmp_path: Path) -> None:
+    (tmp_path / "go.mod").write_text("module example.com/acme\n", encoding="utf-8")
+    assert recommendations(tmp_path, [], PluginStatus(set(), _on_hand())) == [
+        "habit-sensors: detected go; "
+        "consider `pip install habit-hooks-go`, "
+        'then add "go" to `plugins` in .habit-hooks/config.toml'
+    ]
+
+    (tmp_path / "go.mod").unlink()
+    assert recommendations(tmp_path, ["src/main.go"], PluginStatus(set(), _on_hand())) != []
+    assert recommendations(tmp_path, [], PluginStatus({"go"}, _on_hand("go"))) == []
+
+
 def test_a_vendored_plugin_counts_as_installed(tmp_path: Path) -> None:
     write_plugin(tmp_path, "python", {"config.toml": 'language = "python"'})
     resolver = Resolver.discover(tmp_path)
