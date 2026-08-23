@@ -20,4 +20,6 @@ files = [
   "plugins/ruby/tests/**/*.py",
   "plugins/typescript/src/**/*.py",
   "plugins/typescript/tests/**/*.py",
+  "plugins/go/src/**/*.py",
+  "plugins/go/tests/**/*.py",
 ]
