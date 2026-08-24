@@ -10,6 +10,7 @@ DEFAULT_SEVERITY: dict[str, str] = {
     "too-many-parameters": ENFORCED,
     "high-complexity": ENFORCED,
     "deep-nesting": ENFORCED,
+    "copied-lock": ENFORCED,
     "oversized-file": ENFORCED,
     "oversized-block": ENFORCED,
     "unused-variable": ENFORCED,
