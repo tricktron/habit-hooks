@@ -33,6 +33,9 @@ Default severity: `enforced` fails the run (exit 1); `suggested` coaches but exi
 | `unused-dependency`         | Unused dependency                     | enforced         |
 | `unused-import`             | Unused import                         | enforced         |
 | `unchecked-error`           | Unchecked error                       | enforced         |
+| `missing-context-propagation` | Missing context propagation       | enforced         |
+| `interface-pollution`       | Interface pollution                   | suggested        |
+| `mixed-receiver-types`      | Mixed receiver types                  | suggested        |
 | `swallowed-exception`       | Swallowed exception                   | suggested        |
 | `parse-error`               | Parse / config error                  | enforced         |
 
