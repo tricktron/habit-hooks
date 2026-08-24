@@ -12,6 +12,7 @@ Default severity: `enforced` fails the run (exit 1); `suggested` coaches but exi
 | `too-many-parameters`       | Too many parameters                   | enforced         |
 | `high-complexity`           | High cyclomatic complexity            | enforced         |
 | `deep-nesting`              | Deep nesting                          | enforced         |
+| `copied-lock`               | Lock copied by value                  | enforced         |
 | `oversized-file`            | Oversized file                        | enforced         |
 | `oversized-block`           | Oversized block                       | enforced         |
 | `unused-variable`           | Unused variable                       | enforced         |
@@ -31,6 +32,7 @@ Default severity: `enforced` fails the run (exit 1); `suggested` coaches but exi
 | `test-only-dead-code`       | Dead code alive only via a test       | enforced         |
 | `unused-dependency`         | Unused dependency                     | enforced         |
 | `unused-import`             | Unused import                         | enforced         |
+| `unchecked-error`           | Unchecked error                       | enforced         |
 | `swallowed-exception`       | Swallowed exception                   | suggested        |
 | `parse-error`               | Parse / config error                  | enforced         |
 
