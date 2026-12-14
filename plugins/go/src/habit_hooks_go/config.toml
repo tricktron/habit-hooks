@@ -5,7 +5,9 @@ language = "go"
 # is never the project's source, and `vendor/` is go modules' own vendored copy
 # of the dependencies — never the code being reviewed.
 files = ["**/*.go", "!**/vendor/**"]
-sensors = ["golangci-lint"]
+sensors = [
+  { name = "golangci-lint", tool = "${python}", args = ["${dir}/sensors/golangci_lint_sensor.py", "${detector:golangci-lint}", "${args}", "--", "${files}"] },
+]
 transformers = []
 
 detectors = [

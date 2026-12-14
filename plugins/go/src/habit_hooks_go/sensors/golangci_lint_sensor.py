@@ -125,12 +125,13 @@ def findings(entries: list[dict], base: Path) -> list[dict]:
 
 
 def main() -> int:
-    project_args, files = split_argv(sys.argv[1:])
+    golangci_lint, argv = sys.argv[1], sys.argv[2:]
+    project_args, files = split_argv(argv)
     if not files:
         print("[]")
         return 0
     config_args, base = config_in_force(project_args)
-    result = run_golangci_lint(files, project_args, config_args)
+    result = run_golangci_lint(golangci_lint, files, [*project_args, *config_args])
     if golangci_lint_crashed(result):
         sys.stderr.write(result.stderr)
         return 2

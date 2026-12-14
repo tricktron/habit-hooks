@@ -8,8 +8,6 @@ import os
 import subprocess
 from pathlib import Path
 
-from tool_spawn import run_tool
-
 # A project naming no config of its own is linted with ours — the "this project
 # has none" fallback, never an override (see "A wrapped tool's own config wins").
 # The dot-prefixed names golangci-lint v2 discovers itself (verified against
@@ -89,18 +87,11 @@ def config_in_force(project_args: list[str]) -> tuple[list[str], Path]:
 
 
 def run_golangci_lint(
-    files: list[str], project_args: list[str], config_args: list[str]
+    golangci_lint: str, files: list[str], arguments: list[str]
 ) -> subprocess.CompletedProcess[str]:
-    """What golangci-lint said, or what a shell says about one nobody installed.
-
-    A missing golangci-lint raised a ``FileNotFoundError`` out of here, making
-    internals the diagnosis; this wrapper answers the way the shell would
-    (``127``, ``golangci-lint: command not found``) so the run names the missing
-    tool in one line.
-    """
     dirs = sorted({str(Path(f).parent) for f in files})
     command = [
-        "golangci-lint",
+        golangci_lint,
         "run",
         "--output.json.path",
         "stdout",
@@ -110,20 +101,19 @@ def run_golangci_lint(
         "--output.text.path",
         "stderr",
         "--show-stats=false",
-        *project_args,
-        *config_args,
+        *arguments,
         # Parent directories, not individual files: golangci-lint v2 cannot
         # typecheck files from different directories together, but it accepts
         # multiple directory paths and typechecks each package independently.
         *dirs,
     ]
-    os.environ["GOLANGCI_LINT_CACHE"] = _cache_dir()
-    try:
-        return run_tool(command)
-    except FileNotFoundError:
-        return subprocess.CompletedProcess(
-            command, 127, "", "golangci-lint: command not found\n"
-        )
+    return subprocess.run(
+        command,
+        capture_output=True,
+        encoding="utf-8",
+        errors="replace",
+        env={**os.environ, "GOLANGCI_LINT_CACHE": _cache_dir()},
+    )
 
 
 def golangci_lint_crashed(result: subprocess.CompletedProcess[str]) -> bool:

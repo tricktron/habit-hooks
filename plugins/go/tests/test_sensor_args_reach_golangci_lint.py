@@ -15,6 +15,7 @@ as they do for the bundled fallback.
 from __future__ import annotations
 
 import json
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -82,7 +83,7 @@ NOTHING_ENABLED = 'version: "2"\nlinters:\n  enable: []\n'
 
 def _run(cwd: Path, arguments: list[str]) -> subprocess.CompletedProcess[str]:
     return subprocess.run(
-        [sys.executable, str(SENSOR), *arguments],
+        [sys.executable, str(SENSOR), shutil.which("golangci-lint") or "golangci-lint", *arguments],
         cwd=cwd,
         capture_output=True,
         encoding="utf-8",
