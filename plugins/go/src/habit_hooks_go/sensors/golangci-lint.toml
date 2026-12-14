@@ -1,1 +1,0 @@
-argv = ["${python}", "${dir}/golangci_lint_sensor.py", "${args}", "--", "${files}"]

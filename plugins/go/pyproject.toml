@@ -1,6 +1,6 @@
 [project]
 name = "habit-hooks-go"
-version = "1.4.0rc1"
+version = "1.5.0"
 description = "The Go Habit Hooks plugin"
 readme = "README.md"
 license = "MIT"
