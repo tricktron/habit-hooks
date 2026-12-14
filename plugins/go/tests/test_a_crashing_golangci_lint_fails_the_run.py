@@ -1,11 +1,3 @@
-"""A broken ``golangci-lint`` must not read as clean — it must fail the sensor.
-
-``golangci_lint_crashed`` trusts exactly golangci-lint's own contract (0 clean,
-1 issues found); every other exit code — a flag error (2), tool not found
-(127), or a killed process (-9) — is a crash, mirroring
-``test_a_crashing_ruff_fails_the_run``.
-"""
-
 from __future__ import annotations
 
 import subprocess

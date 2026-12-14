@@ -1,17 +1,3 @@
-"""``[sensors.golangci-lint] args`` must reach golangci-lint, not be dropped.
-
-Before this fix ``main()`` threw away everything before the ``--`` — the half
-the core's ``${args}`` placeholder expands out of ``[sensors.golangci-lint]``
-``args`` into the argv — so a project naming its own config through
-``--config custom.yml`` lost it to the bundled fallback. The sensor's command
-now spells ``${args} -- ${files}`` and the wrapper splits on the last ``--``:
-everything before it goes to golangci-lint verbatim, everything after becomes a
-file. A ``--config`` a project put in its args is that project's own
-config — the bundled fallback must not be passed beside it (golangci-lint would
-name the later one) — and findings anchor to that config's directory, exactly
-as they do for the bundled fallback.
-"""
-
 from __future__ import annotations
 
 import json
@@ -34,8 +20,6 @@ import "fmt"
 func main() {}
 """
 
-# 30 ``if`` statements — cyclomatic complexity 31, over gocyclo's >30 default,
-# so the bundled fallback flags it. ``main`` calls ``f`` so ``unused`` never does.
 HIGH_COMPLEXITY = """package main
 
 func f(n int) int {
@@ -92,11 +76,6 @@ def _run(cwd: Path, arguments: list[str]) -> subprocess.CompletedProcess[str]:
 
 
 def test_a_config_named_in_args_wins_over_the_bundled_fallback(tmp_path: Path) -> None:
-    """Without a ``--config`` arg the bundled fallback applies and the 30-``if``
-    function is flagged ``high-complexity``; with ``--config`` naming a project
-    config whose linters are disabled, the fallback is not added beside it and
-    the same function is clean — proof the arg reached golangci-lint's own
-    config selection rather than being dropped before the spawn."""
     (tmp_path / "go.mod").write_text(GO_MOD, encoding="utf-8")
     (tmp_path / "main.go").write_text(HIGH_COMPLEXITY, encoding="utf-8")
     (tmp_path / "custom").mkdir()
@@ -117,12 +96,6 @@ def test_a_config_named_in_args_wins_over_the_bundled_fallback(tmp_path: Path) -
 def test_findings_anchor_to_the_dir_of_the_config_named_in_args(
     tmp_path: Path,
 ) -> None:
-    """golangci-lint resolves an issue's filename against the config file it
-    used, so a project config in a subdirectory makes paths come back relative
-    to that subdirectory — the sensor must re-join them against it, exactly as
-    it does for the bundled fallback, or the runner's anchoring is fed a path
-    that points nowhere. Uses the ``--config=path`` spelling; typecheck is
-    always on, so the unused import is reported whatever the config enables."""
     (tmp_path / "go.mod").write_text(GO_MOD, encoding="utf-8")
     (tmp_path / "main.go").write_text(UNUSED_IMPORT, encoding="utf-8")
     (tmp_path / "cfg").mkdir()

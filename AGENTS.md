@@ -43,6 +43,7 @@ Sensors wrap tools and must reproduce the tool's behaviour exactly:
 - PMD 7 reads a file positional after `-R` as a second ruleset and analyses nothing. A new attached `-R=` spelling goes into `ATTACHED_RULESET_PREFIXES` longest-first.
 - ruff loads any file literally named `ruff.toml` on its discovery path — pass `--config pyproject.toml` (CI does), never add a repo-root `ruff.toml`.
 - knip resolves config globs against cwd; jscpd resolves its config `path` against the config file's directory.
+- golangci-lint v2 resolves `Pos.Filename` against the directory of the config in force, not cwd — the Go sensor re-joins each path against that directory (`config_in_force`). Its cache keys on relative paths, so the sensor keeps one cache per project.
 - ts-morph: `/** … */` blocks attached to a declaration are `SyntaxKind.JSDoc`, not `MultiLineCommentTrivia` — query both (comment.cjs does).
 - Ship Node helpers as `.cjs` — a `.js` helper inherits the consumer's `"type": "module"` and dies on `require`.
 - Never bare-index a tool-supplied string (eslint rule, ruff code) through a smell table: jq needs `// fallback`, code needs `.get`/`Map.get`. An unmapped value passes through under its own name.
