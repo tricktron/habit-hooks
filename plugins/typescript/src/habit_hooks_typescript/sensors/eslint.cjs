@@ -59,7 +59,10 @@ const SHIPPED_CONFIG = path.join(__dirname, "..", "eslint.config.mjs");
 // eslint's own words for the single failure that means "this project wrote no
 // config", and the only handle its CLI offers on that question. eslint 8 words
 // it differently from eslint 9 and 10.
-const NO_CONFIG_FOUND = ["couldn't find an eslint.config", "Could not find config file."];
+const NO_CONFIG_WORDINGS = [
+  "couldn't find an eslint.config",
+  "Could not find config file.",
+];
 
 // What the scope may hand this sensor that eslint has nothing to say about.
 const LINTABLE = /\.(tsx?|jsx?|[cm]js)$/;
@@ -84,7 +87,10 @@ const UNSEPARATED_ARGV =
 // quietly, which is the direction to be wrong in.
 function wantedAConfig(result) {
   const stderr = result.stderr || "";
-  return projectTool.broke(result) && NO_CONFIG_FOUND.some((text) => stderr.includes(text));
+  return (
+    projectTool.broke(result) &&
+    NO_CONFIG_WORDINGS.some((text) => stderr.includes(text))
+  );
 }
 
 // `--no-warn-ignored` stops the commonest rule-less message being raised at all.
