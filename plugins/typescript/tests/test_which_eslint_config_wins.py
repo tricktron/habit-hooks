@@ -2,7 +2,34 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from eslint_project import UNUSED_LOCAL_LINE, project, sensor_findings, sensor_run
+from eslint_project import (
+    SHIPPED_CONFIG,
+    UNUSED_LOCAL_LINE,
+    project,
+    sensor_findings,
+    sensor_run,
+)
+from node_tool_stub import ARGV_LOG, install_script, spawns
+
+ESLINT_8_WITHOUT_A_CONFIG = (
+    """const fs = require("node:fs");
+const path = require("node:path");
+fs.appendFileSync(
+  path.join(__dirname, "..", "%s"),
+  process.argv.join("\\t") + "\\n",
+);
+if (!process.argv.includes("--config")) {
+  process.stderr.write(
+    "\\nOops! Something went wrong! :(\\n\\nESLint: 8.57.0\\n\\n" +
+      "Error: Could not find config file.\\n" +
+      "    at locateConfigFileToUse (" + __dirname + "/flat-eslint.js:336:21)\\n",
+  );
+  process.exit(2);
+}
+process.stdout.write("[]");
+"""
+    % ARGV_LOG
+)
 
 NO_CONSOLE_CONFIG = (
     'export default [{ files: ["**/*.ts"], rules: { "no-console": "error" } }];\n'
@@ -75,3 +102,19 @@ def test_a_config_eslint_cannot_load_fails_the_run_rather_than_falling_back(
     assert result.returncode != 0, result.stdout
     assert "this project's own config is broken" in result.stderr, result.stderr
     assert "unused-variable" not in result.stdout, result.stdout
+
+
+def test_eslint_8_saying_it_found_no_config_gets_the_shipped_one(
+    tmp_path: Path,
+) -> None:
+    consumer = project(tmp_path, link_node_modules=False)
+    install_script(consumer, "eslint", ESLINT_8_WITHOUT_A_CONFIG)
+
+    sensor_run(consumer)
+
+    named_configs = [
+        spawn[spawn.index("--config") + 1]
+        for spawn in spawns(consumer, "eslint")
+        if "--config" in spawn
+    ]
+    assert named_configs == [str(SHIPPED_CONFIG)]

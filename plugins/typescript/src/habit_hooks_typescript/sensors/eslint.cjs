@@ -57,8 +57,9 @@ const FILE_LEVEL_SMELLS = new Set(["oversized-file"]);
 const SHIPPED_CONFIG = path.join(__dirname, "..", "eslint.config.mjs");
 
 // eslint's own words for the single failure that means "this project wrote no
-// config", and the only handle its CLI offers on that question.
-const NO_CONFIG_FOUND = "couldn't find an eslint.config";
+// config", and the only handle its CLI offers on that question. eslint 8 words
+// it differently from eslint 9 and 10.
+const NO_CONFIG_FOUND = ["couldn't find an eslint.config", "Could not find config file."];
 
 // What the scope may hand this sensor that eslint has nothing to say about.
 const LINTABLE = /\.(tsx?|jsx?|[cm]js)$/;
@@ -82,7 +83,8 @@ const UNSEPARATED_ARGV =
 // ever change, a config-less project fails loudly rather than being mis-linted
 // quietly, which is the direction to be wrong in.
 function wantedAConfig(result) {
-  return projectTool.broke(result) && (result.stderr || "").includes(NO_CONFIG_FOUND);
+  const stderr = result.stderr || "";
+  return projectTool.broke(result) && NO_CONFIG_FOUND.some((text) => stderr.includes(text));
 }
 
 // `--no-warn-ignored` stops the commonest rule-less message being raised at all.
