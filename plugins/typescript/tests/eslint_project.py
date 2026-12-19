@@ -27,21 +27,24 @@ export function total(prices: number[]): number {
 UNUSED_LOCAL_LINE = 7
 
 
-def project(tmp_path: Path) -> Path:
+def project(tmp_path: Path, link_node_modules: bool = True) -> Path:
     created = tmp_path / "demo"
     (created / "src").mkdir(parents=True)
     (created / "package.json").write_text(MANIFEST, encoding="utf-8")
-    (created / "node_modules").symlink_to(PLUGIN / "node_modules")
+    if link_node_modules:
+        (created / "node_modules").symlink_to(PLUGIN / "node_modules")
     (created / "src" / "repository.ts").write_text(REPOSITORY_TS, encoding="utf-8")
     return created
 
 
-def run(project: Path, argv: list[str]) -> subprocess.CompletedProcess[str]:
+def run(
+    project: Path, argv: list[str], env: dict[str, str] | None = None
+) -> subprocess.CompletedProcess[str]:
     path = f"{project / 'node_modules' / '.bin'}{os.pathsep}{os.environ['PATH']}"
     return subprocess.run(
         argv,
         cwd=project,
-        env={**os.environ, "PATH": path},
+        env={**os.environ, "PATH": path, **(env or {})},
         capture_output=True,
         encoding="utf-8",
         errors="replace",
@@ -94,8 +97,9 @@ def sensor_run(
     project: Path,
     files: tuple[str, ...] = ("src/repository.ts",),
     args: tuple[str, ...] = (),
+    env: dict[str, str] | None = None,
 ) -> subprocess.CompletedProcess[str]:
-    return run(project, sensor_argv(files, args))
+    return run(project, sensor_argv(files, args), env)
 
 
 def sensor_findings(

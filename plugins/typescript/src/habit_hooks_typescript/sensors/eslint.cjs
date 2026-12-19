@@ -173,6 +173,7 @@ function refuse(complaint) {
 }
 
 function main() {
+  process.env.ESLINT_USE_FLAT_CONFIG = "true";
   const argv = process.argv.slice(2);
   const boundary = argv.lastIndexOf(FILES_FOLLOW);
   if (boundary < 0) return refuse(UNSEPARATED_ARGV);
