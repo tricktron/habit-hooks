@@ -3,6 +3,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from eslint_project import (
+    ESLINT_8_NO_CONFIG_STDERR,
     SHIPPED_CONFIG,
     UNUSED_LOCAL_LINE,
     project,
@@ -19,16 +20,12 @@ fs.appendFileSync(
   process.argv.join("\\t") + "\\n",
 );
 if (!process.argv.includes("--config")) {
-  process.stderr.write(
-    "\\nOops! Something went wrong! :(\\n\\nESLint: 8.57.0\\n\\n" +
-      "Error: Could not find config file.\\n" +
-      "    at locateConfigFileToUse (" + __dirname + "/flat-eslint.js:336:21)\\n",
-  );
+  process.stderr.write(%s);
   process.exit(2);
 }
 process.stdout.write("[]");
 """
-    % ARGV_LOG
+    % (ARGV_LOG, ESLINT_8_NO_CONFIG_STDERR)
 )
 
 NO_CONSOLE_CONFIG = (

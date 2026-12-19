@@ -26,6 +26,12 @@ export function total(prices: number[]): number {
 """
 UNUSED_LOCAL_LINE = 7
 
+ESLINT_8_NO_CONFIG_STDERR = (
+    '"\\nOops! Something went wrong! :(\\n\\nESLint: 8.57.0\\n\\n" +\n'
+    '  "Error: Could not find config file.\\n" +\n'
+    '  "    at locateConfigFileToUse (" + __dirname + "/flat-eslint.js:336:21)\\n"'
+)
+
 
 def project(tmp_path: Path, link_node_modules: bool = True) -> Path:
     created = tmp_path / "demo"

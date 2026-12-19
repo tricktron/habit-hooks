@@ -4,7 +4,12 @@ import json
 from pathlib import Path
 
 import pytest
-from eslint_project import UNUSED_LOCAL_LINE, project, sensor_run
+from eslint_project import (
+    ESLINT_8_NO_CONFIG_STDERR,
+    UNUSED_LOCAL_LINE,
+    project,
+    sensor_run,
+)
 from node_tool_stub import install_script
 
 ESLINT_8 = """const path = require("node:path");
@@ -24,11 +29,7 @@ if (!flat && argv.includes("--no-warn-ignored")) {
 if (!flat) {
   report([]);
 } else if (!argv.includes("--config")) {
-  fail(
-    "\\nOops! Something went wrong! :(\\n\\nESLint: 8.57.0\\n\\n" +
-      "Error: Could not find config file.\\n" +
-      "    at locateConfigFileToUse (" + __dirname + "/flat-eslint.js:336:21)\\n",
-  );
+  fail(%s);
 } else {
   report([{
     ruleId: "@typescript-eslint/no-unused-vars",
@@ -49,7 +50,7 @@ def test_a_project_with_only_a_legacy_eslint_config_still_gets_findings_from_esl
     monkeypatch.delenv("ESLINT_USE_FLAT_CONFIG", raising=False)
     demo = project(tmp_path, link_node_modules=False)
     (demo / ".eslintrc.js").write_text("module.exports = {};\n", encoding="utf-8")
-    install_script(demo, "eslint", ESLINT_8 % UNUSED_LOCAL_LINE)
+    install_script(demo, "eslint", ESLINT_8 % (ESLINT_8_NO_CONFIG_STDERR, UNUSED_LOCAL_LINE))
 
     result = sensor_run(demo)
 
