@@ -106,7 +106,8 @@ def sensor_findings(
     project: Path,
     files: tuple[str, ...] = ("src/repository.ts",),
     args: tuple[str, ...] = (),
+    env: dict[str, str] | None = None,
 ) -> list[dict]:
-    result = sensor_run(project, files, args)
+    result = sensor_run(project, files, args, env)
     assert result.stdout, result.stderr
     return json.loads(result.stdout)
