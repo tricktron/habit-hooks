@@ -8,7 +8,6 @@ from pathlib import Path
 
 PLUGIN = Path(__file__).parents[1]
 PACKAGE = PLUGIN / "src" / "habit_hooks_typescript"
-SENSORS = PACKAGE / "sensors"
 SHIPPED_CONFIG = PACKAGE / "eslint.config.mjs"
 ESLINT = PLUGIN / "node_modules" / "eslint" / "bin" / "eslint.js"
 
@@ -26,12 +25,6 @@ export function total(prices: number[]): number {
 """
 UNUSED_LOCAL_LINE = 7
 
-ESLINT_8_NO_CONFIG_STDERR = (
-    '"\\nOops! Something went wrong! :(\\n\\nESLint: 8.57.0\\n\\n" +\n'
-    '  "Error: Could not find config file.\\n" +\n'
-    '  "    at locateConfigFileToUse (" + __dirname + "/flat-eslint.js:336:21)\\n"'
-)
-
 
 def project(tmp_path: Path, link_node_modules: bool = True) -> Path:
     created = tmp_path / "demo"
@@ -43,14 +36,12 @@ def project(tmp_path: Path, link_node_modules: bool = True) -> Path:
     return created
 
 
-def run(
-    project: Path, argv: list[str], env: dict[str, str] | None = None
-) -> subprocess.CompletedProcess[str]:
+def run(project: Path, argv: list[str]) -> subprocess.CompletedProcess[str]:
     path = f"{project / 'node_modules' / '.bin'}{os.pathsep}{os.environ['PATH']}"
     return subprocess.run(
         argv,
         cwd=project,
-        env={**os.environ, "PATH": path, **(env or {})},
+        env={**os.environ, "PATH": path},
         capture_output=True,
         encoding="utf-8",
         errors="replace",
@@ -103,17 +94,15 @@ def sensor_run(
     project: Path,
     files: tuple[str, ...] = ("src/repository.ts",),
     args: tuple[str, ...] = (),
-    env: dict[str, str] | None = None,
 ) -> subprocess.CompletedProcess[str]:
-    return run(project, sensor_argv(files, args), env)
+    return run(project, sensor_argv(files, args))
 
 
 def sensor_findings(
     project: Path,
     files: tuple[str, ...] = ("src/repository.ts",),
     args: tuple[str, ...] = (),
-    env: dict[str, str] | None = None,
 ) -> list[dict]:
-    result = sensor_run(project, files, args, env)
+    result = sensor_run(project, files, args)
     assert result.stdout, result.stderr
     return json.loads(result.stdout)
