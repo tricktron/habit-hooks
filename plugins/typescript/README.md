@@ -6,7 +6,7 @@
 
 The plugin enables `habit-sensors` over a TypeScript/JavaScript project and rewrites three tools' findings into structural code smells from the [canonical vocabulary](https://github.com/habit-hooks/habit-hooks/blob/main/docs/smell-vocabulary.md):
 
-- **eslint** — your project's own flat config drives it; selected rules map to smells such as `oversized-function`, `too-many-parameters`, `deep-nesting`.
+- **eslint** — always runs in flat-config mode: a legacy `.eslintrc.*` is ignored, and a project with no flat config gets the shipped one. Selected rules map to smells such as `oversized-function`, `too-many-parameters`, `deep-nesting`.
 - **knip** — unused files, exports, dependencies and dead code, including code alive only because a test references it.
 - **ts-morph analysis** — comments that narrate instead of stating a non-obvious why, coached as `non-essential-comment`.
 
@@ -15,7 +15,7 @@ Every wrapped tool resolves from your project's own `node_modules`, so the versi
 ## Requirements
 
 - Python 3.11+
-- Node.js, with `eslint` and `knip` installed in the project (`npm install --save-dev eslint knip`).
+- Node.js, with `eslint` (>= 8.57) and `knip` installed in the project (`npm install --save-dev eslint knip`).
 
 ## Installation
 
