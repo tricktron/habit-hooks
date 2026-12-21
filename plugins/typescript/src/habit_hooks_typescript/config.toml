@@ -5,12 +5,6 @@ language = "typescript"
 # in a monorepo — and reaching into it buries the project's own findings under
 # tens of thousands from other people's packages.
 files = ["**/*.ts", "**/*.tsx", "!**/node_modules/**"]
-# Programs, not data: each helper keeps a judgement a static recipe cannot
-# eslint retries the project's own config before the shipped one (the
-# eslint retries the project's own config before the shipped one, knip merges a production pass gated on config markers into the
-# default one, comment is a bespoke ts-morph analyzer. `argv` as an inline
-# entry rather than a `command` string because a shell recipe cannot run where
-# there is no POSIX shell, which is every native Windows machine.
 sensors = [
   # The helper spawns eslint itself, so this argv is the helper's own.
   # `${args}` — the project's `[sensors.eslint] args` — comes first and the
