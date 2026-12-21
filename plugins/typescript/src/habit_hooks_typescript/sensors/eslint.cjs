@@ -29,11 +29,6 @@ const SMELL_BY_RULE = new Map(
   }),
 );
 
-// A rule the map does not name is forwarded under its own ID. This is the
-// deliberate exception to "a sensor emits vocabulary smells only": knip's
-// issue keys are knip's, but an eslint rule ID comes from a config the project
-// wrote, so forwarding it saves them running lint separately.
-
 // A message eslint raises about a FILE rather than about a rule carries no rule
 // ID — an ignored file in the scope, an `eslint-disable` directive nothing used
 // — and is not a smell. A `fatal` message has no rule ID either and is exactly
@@ -95,6 +90,7 @@ function wantedAConfig(result) {
 
 // `--no-warn-ignored` stops the commonest rule-less message being raised at all.
 function runEslint(args) {
+  process.env.ESLINT_USE_FLAT_CONFIG = "true";
   return projectTool.run(ESLINT, ["-f", "json", "--no-warn-ignored", ...args]);
 }
 
@@ -181,7 +177,6 @@ function refuse(complaint) {
 }
 
 function main() {
-  process.env.ESLINT_USE_FLAT_CONFIG = "true";
   const argv = process.argv.slice(2);
   const boundary = argv.lastIndexOf(FILES_FOLLOW);
   if (boundary < 0) return refuse(UNSEPARATED_ARGV);
