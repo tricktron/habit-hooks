@@ -28,7 +28,7 @@ def _write_jscpd_stub(bin_dir: Path, python_body: str) -> None:
         )
         return
     tool = bin_dir / "jscpd"
-    tool.write_text(f"#!/usr/bin/env python3\n{python_body}", encoding="utf-8")
+    tool.write_text(f"#!{sys.executable}\n{python_body}", encoding="utf-8")
     tool.chmod(tool.stat().st_mode | stat.S_IEXEC)
 
 

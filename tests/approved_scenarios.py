@@ -4,6 +4,7 @@ from __future__ import annotations
 import difflib
 import json
 import shutil
+import stat
 from pathlib import Path
 
 import pytest
@@ -34,6 +35,8 @@ def _staged(plugin: str, scenario: Path, project: Path) -> Config:
             "produce over sample/, and nothing else",
         )
     shutil.copytree(scenario / "sample", project, dirs_exist_ok=True)
+    for copied in [project, *project.rglob("*")]:
+        copied.chmod(copied.stat().st_mode | stat.S_IWUSR)
     (project / ".habit-hooks").mkdir(parents=True, exist_ok=True)
     (project / ".habit-hooks" / "config.toml").write_text(
         f"plugins = [{plugin!r}]\n", encoding="utf-8"

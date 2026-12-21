@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import sys
 import tomllib
 from pathlib import Path
 
@@ -29,7 +30,7 @@ PLUGIN_CONFIG = (
 
 def whole_project_stub(assertions: str) -> str:
     return (
-        "#!/usr/bin/env python3\n"
+        f"#!{sys.executable}\n"
         "import json, sys\n"
         "arguments = sys.argv[1:]\n"
         "positional = []\n"

@@ -1,14 +1,14 @@
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
 
 import pytest
 
 from habit_hooks_generic import jscpd as jscpd_sensor
 
-STUB_BODY = """\
-#!/usr/bin/env python3
+STUB_BODY = f"#!{sys.executable}\n" + """\
 import json, sys
 positional = [a for a in sys.argv[1:] if not a.startswith("--")]
 assert positional, "no positional path argument"
